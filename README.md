@@ -1,4 +1,4 @@
-# Soil fungal diversity is greatest where taxonomic knowledge is poorest, not where ectomycorrhizal lineages are richest
+# Global soil fungal diversity is greatest where taxonomic knowledge is poorest
 
 This repository contains the curated R and Google Earth Engine workflow behind global maps, at 250 m, of six dimensions of the soil fungal community in the top 5 cm of soil: overall diversity, ectomycorrhizal (EcM) lineage diversity, the balances between EcM and arbuscular mycorrhizal fungi and between EcM and saprotrophic fungi, and two measures of taxonomic resolution. Every map comes with the uncertainty of the prediction in each cell.
 
@@ -15,7 +15,7 @@ This repository contains the curated R and Google Earth Engine workflow behind g
 
 ## Paper first
 
-**Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Xue, P.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Soares, L.U.L.; Dematt&ecirc;, J.A.M.; Fernandes-Filho, E.I.** Soil fungal diversity is greatest where taxonomic knowledge is poorest, not where ectomycorrhizal lineages are richest. *Manuscript under review; the reference will be added on publication.*
+**Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Xue, P.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Soares, L.U.L.; Dematt&ecirc;, J.A.M.; Fernandes-Filho, E.I.** Global soil fungal diversity is greatest where taxonomic knowledge is poorest. *Manuscript under review; the reference will be added on publication.*
 
 The six dimensions follow three different geographies. Overall diversity is highest in the humid tropics, where the share of reads without a genus is also largest; EcM lineage diversity and the representation of EcM fungi are highest in temperate, boreal and tundra ecosystems; and high values of overall diversity and EcM lineage diversity coincide about as often as expected under independence. EcM lineages decline toward warm climates even at sites with recorded host plants.
 
@@ -133,7 +133,7 @@ The scripts keep the published protocol and drop what served only the working en
 
 If you use the code, cite the article, the map dataset and this code release ([10.5281/zenodo.24352247](https://doi.org/10.5281/zenodo.24352247), all versions; version 1.1.0, the one used in the article: [10.5281/zenodo.25721318](https://doi.org/10.5281/zenodo.25721318)). Machine-readable metadata are in [`CITATION.cff`](CITATION.cff).
 
-> Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Xue, P.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Soares, L.U.L.; Dematt&ecirc;, J.A.M.; Fernandes-Filho, E.I. Soil fungal diversity is greatest where taxonomic knowledge is poorest, not where ectomycorrhizal lineages are richest. Manuscript under review; the reference will be added on publication.
+> Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Xue, P.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Soares, L.U.L.; Dematt&ecirc;, J.A.M.; Fernandes-Filho, E.I. Global soil fungal diversity is greatest where taxonomic knowledge is poorest. Manuscript under review; the reference will be added on publication.
 >
 > Moquedace, C.M.; Baldi, C.G.O.; Gomes, L.C.; Siqueira, R.G.; Xue, P.; Minasny, B.; Schaefer, C.E.G.R.; Francelino, M.R.; Cerri, C.E.P.; Poppiel, R.R.; Pelegrino, M.H.P.; Soares, L.U.L.; Dematt&ecirc;, J.A.M.; Fernandes-Filho, E.I. (2026). Global maps of soil fungal diversity, ectomycorrhizal structure and taxonomic resolution at 250 m (Version 1.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25720429
 

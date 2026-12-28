@@ -431,9 +431,8 @@ para('This Earth Engine copy was reprojected from the Zenodo files (Equal Earth,
      'files are the reference copy.');
 
 head('How to cite');
-para('Article: ' + AUTHORS + ' Soil fungal diversity is greatest where taxonomic knowledge is ' +
-     'poorest, not where ectomycorrhizal lineages are richest. Manuscript under review; the ' +
-     'reference will be added on publication.');
+para('Article: ' + AUTHORS + ' Global soil fungal diversity is greatest where taxonomic ' +
+     'knowledge is poorest. Manuscript under review; the reference will be added on publication.');
 para('Maps: ' + AUTHORS + ' (2026). Global maps of soil fungal diversity, ectomycorrhizal ' +
      'structure and taxonomic resolution at 250 m (Version 1.0) [Data set]. Zenodo. ' + URL_MAPS);
 para('Fungal data: GloSED (Mikryukov et al., 2026), ' + URL_GLOSED);

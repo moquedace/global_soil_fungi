@@ -193,6 +193,14 @@ dpi_out <- 600
 
 fmt_n <- function(z) format(as.integer(z), big.mark = ",", trim = TRUE)
 
+# numbers of an axis (labels = axis_num), with a true minus sign and a comma
+# in the thousands
+axis_num <- function(v) {
+  out <- sub("^-", "\u2212", format(v, trim = TRUE, big.mark = ","))
+  out[is.na(v)] <- NA
+  out
+}
+
 # PNG (ragg) and PDF (cairo: raster maps, vector text) of a figure in
 # paths$figures
 save_figure_pair <- function(fig, name, height_mm, width_mm = fig_width_mm) {
@@ -376,7 +384,8 @@ biome_panel <- function(st, title, lim, pts = NULL, zero = FALSE) {
     ggplot2::geom_point(data = st, ggplot2::aes(q50, yi, colour = biome_group), shape = 21, size = biome_median_size,
                         stroke = 0.38, fill = "white") +
     ggplot2::scale_colour_manual(values = biome_group_colors, guide = "none") +
-    ggplot2::scale_x_continuous(breaks = brk[brk >= lim[1] & brk <= lim[2]], expand = c(0, 0)) +
+    ggplot2::scale_x_continuous(breaks = brk[brk >= lim[1] & brk <= lim[2]], labels = axis_num,
+                                expand = c(0, 0)) +
     y_rows() +
     ggplot2::coord_cartesian(xlim = lim, clip = "on") +
     ggplot2::labs(title = title, x = NULL, y = NULL) +

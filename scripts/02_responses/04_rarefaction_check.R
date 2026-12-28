@@ -24,6 +24,8 @@ rm(list = ls()); gc()
 #   rarefaction_draws.csv    one row per draw, sample set and response
 #   rarefaction_summary.csv  one row per sample set and response: median,
 #                            min and max over the draws
+#   rarefied_responses.parquet  the rarefied responses of every sample and
+#                            draw (read by 17_depth_maps.R)
 # supports: Text S1 (sequencing depth and rarefaction test)
 
 library(dplyr)
@@ -250,6 +252,7 @@ message("rarefaction depth: ", depth_rare, " reads; samples at or above it: ",
         sum(resp_raw$reads_fungi >= depth_rare), " of ", nrow(resp_raw))
 
 draws_list <- vector("list", n_draws)
+rarefied_list <- vector("list", n_draws)
 for (d in seq_len(n_draws)) {
   rar <- responses_from_reads(rarefy_reads(fungi, depth_rare, nseed + d), genus_traits)
   joined <- resp_raw %>%
@@ -264,6 +267,9 @@ for (d in seq_len(n_draws)) {
   ) %>%
     dplyr::mutate(seed = nseed + d, depth = depth_rare)
   message(format(Sys.time(), "%H:%M:%S"), " draw ", d, "/", n_draws, ": ", nrow(rar), " samples")
+  rarefied_list[[d]] <- rar %>%
+    dplyr::select(sample_id, reads_fungi, dplyr::all_of(targets)) %>%
+    dplyr::mutate(draw = d, .before = 1)
   rm(rar, joined)
   gc()
 }
@@ -291,6 +297,7 @@ summary_tab <- draws %>%
 
 write_csv_project(draws, file.path(dir_out, "rarefaction_draws.csv"))
 write_csv_project(summary_tab, file.path(dir_out, "rarefaction_summary.csv"))
+arrow::write_parquet(dplyr::bind_rows(rarefied_list), file.path(dir_out, "rarefied_responses.parquet"))
 
 # check ------------------------------------------------------------------------
 # expected (Text S1): 1,158 reads, 3,732 of 4,147 samples kept (3,716 of the

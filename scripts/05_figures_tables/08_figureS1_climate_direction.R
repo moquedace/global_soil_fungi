@@ -179,8 +179,8 @@ direction_panel <- function(t, r) {
                           colour = cc, linewidth = 1, alpha = 0.4, lineend = "butt") +
     ggplot2::geom_point(ggplot2::aes(y = response_median_w), shape = 21, fill = "white", colour = cc, size = 1.55,
                         stroke = 0.4) +
-    ggplot2::scale_y_continuous(breaks = sc$breaks, limits = sc$limits, expand = c(0, 0)) +
-    ggplot2::scale_x_continuous(breaks = scales::breaks_pretty(n = 4),
+    ggplot2::scale_y_continuous(breaks = sc$breaks, limits = sc$limits, labels = axis_num, expand = c(0, 0)) +
+    ggplot2::scale_x_continuous(breaks = scales::breaks_pretty(n = 4), labels = axis_num,
                                 expand = ggplot2::expansion(mult = c(0.055, 0.055))) +
     ggplot2::labs(title = paste0(letters[(match(t, targets) - 1) * n_climate + r], ")  ",
                                  long_name(z$predictor[1], z$name[1])),
@@ -217,13 +217,13 @@ rows <- lapply(targets, function(t) {
   patchwork::wrap_plots(
     row_header(t),
     patchwork::wrap_plots(lapply(seq_len(n_climate), function(r) direction_panel(t, r)), ncol = n_climate),
-    ncol = 1, heights = c(0.13, 1)
+    ncol = 1, heights = c(0.20, 1)
   )
 })
 note <- paste(
   paste0("Predictors ordered by climatic importance within each row (left to right). Observed associations; ",
          fmt_n(nrow(obs)), " samples."),
-  paste0("Circles: weighted medians; bars: weighted P25-P75; lines connect decile medians. Each decile holds ",
+  paste0("Circles: weighted medians; bars: weighted P25\u2013P75; lines connect decile medians. Each decile holds ",
          "10% of declustering weight."),
   "Y scales shared within each row. \u03c1w: weighted Spearman correlation across samples; dashed line: zero log ratio.",
   sep = "\n"

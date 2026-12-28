@@ -14,6 +14,8 @@ rm(list = ls()); gc()
 # - the maps at the pixel grid of the printed figures: each pixel the mean
 #   of all the 250 m cells under it (gdalwarp average at full resolution;
 #   the overviews of the COGs are means of 2^k cells)
+# - the maps at 5 km: each cell the mean of its 20 x 20 cells of 250 m
+#   (17_depth_maps.R and 18_area_of_applicability.R)
 # - the distributions of the median and sd of every 250 m cell, counted in
 #   20,000 fine bins by biome (the biome rasterized on the 250 m grid, the
 #   polygon holding the centre of the cell); the class breaks of the maps
@@ -27,6 +29,7 @@ rm(list = ls()); gc()
 #                                         biome_code, biome, biome_group and
 #                                         <response>_<band> (36 columns)
 #   maps_print/<response>_qrf_8857_<fig45|fig7>.tif   six bands as the COG
+#   maps_5km/<response>_qrf_8857_5km.tif              six bands as the COG
 #   prediction_distribution_250m.parquet  target_var, band, biome_code (NA:
 #                                         no ecoregion), bin, count, lo, w
 #                                         (bin 1 underflow, 2 to n_bins + 1
@@ -67,17 +70,19 @@ block_rows <- 256
 gdal_wm_mb <- 2048
 
 dir_print <- file.path(dir_fig_data, "maps_print")
+dir_map5 <- file.path(dir_fig_data, "maps_5km")
 dir_smp <- file.path(dir_fig_data, "sample_5km")
 dir_cnt <- file.path(dir_fig_data, "dist_250m")
 file_sample <- file.path(dir_fig_data, "prediction_sample_5km.parquet")
 file_dist <- file.path(dir_fig_data, "prediction_distribution_250m.parquet")
 file_eco_gpkg <- file.path(dir_fig_data, "ecoregions_8857.gpkg")
 file_biome250 <- file.path(dir_fig_data, "biome_250m.tif")
-for (d in c(dir_print, dir_smp, dir_cnt)) ensure_dir(d)
+for (d in c(dir_print, dir_map5, dir_smp, dir_cnt)) ensure_dir(d)
 stop_if_missing(c(vapply(targets, file_cog, character(1)), file_ecoregions))
 
 sample_file <- function(target) file.path(dir_smp, paste0(target, "_sample_5km.tif"))
 print_file <- function(target, fig) file.path(dir_print, paste0(target, "_qrf_8857_", fig, ".tif"))
+map_file <- function(target) file.path(dir_map5, paste0(target, "_qrf_8857_5km.tif"))
 count_file <- function(target) file.path(dir_cnt, paste0(target, ".rds"))
 
 # jobs -----------------------------------------------------------------------
@@ -87,15 +92,20 @@ num <- function(v) sprintf("%.0f", v)
 # one gdalwarp of a COG, written as _part and renamed. "sample": the 250 m
 # cell nearest to the centre of each cell of a 5 km grid moved by half a
 # 250 m cell up and to the left (its centres fall on the centres of the
-# cells 10, 30, ... of the 250 m grid, never a tie); "print": the mean of the
-# 250 m cells under each pixel of a figure. Full resolution (-ovr NONE)
+# cells 10, 30, ... of the 250 m grid, never a tie); "map": the mean of the
+# 250 m cells of each cell of the 5 km grid; "print": the mean of the 250 m
+# cells under each pixel of a figure. Full resolution (-ovr NONE)
 warp_job <- function(job) {
-  out <- if (job$kind == "sample") sample_file(job$target) else print_file(job$target, job$fig)
+  out <- switch(job$kind, sample = sample_file(job$target), map = map_file(job$target),
+                print = print_file(job$target, job$fig))
   if (!overwrite && file.exists(out)) return(tibble::tibble(job = basename(out), status = "kept"))
   h <- grid$res / 2
   opt <- if (job$kind == "sample") {
     c("-r", "near", "-tr", num(res_sample), num(res_sample),
       "-te", num(c(grid$xmin - h, grid$ymin + h, grid$xmax - h, grid$ymax + h)))
+  } else if (job$kind == "map") {
+    c("-r", "average", "-tr", num(res_sample), num(res_sample),
+      "-te", num(c(grid$xmin, grid$ymin, grid$xmax, grid$ymax)))
   } else {
     c("-r", "average", "-ts", num(print_grids[[job$fig]]),
       "-te", num(c(grid$xmin, grid$ymin, grid$xmax, grid$ymax)))
@@ -160,13 +170,14 @@ common_objects <- c("overwrite", "grid", "nodata_out", "gdal_wm_mb", "num", "pat
 
 jobs <- c(
   lapply(targets, function(t) list(kind = "sample", target = t)),
+  lapply(targets, function(t) list(kind = "map", target = t)),
   unlist(lapply(targets, function(t) lapply(names(print_grids), function(f) {
     list(kind = "print", target = t, fig = f)
   })), recursive = FALSE)
 )
 message(format(Sys.time(), "%H:%M:%S"), " ", length(jobs), " rasters from the COGs")
-done <- run_parallel(jobs, warp_job, c(common_objects, "res_sample", "print_grids", "dir_smp", "dir_print",
-                                       "sample_file", "print_file", "warp_job"))
+done <- run_parallel(jobs, warp_job, c(common_objects, "res_sample", "print_grids", "dir_smp", "dir_print", "dir_map5",
+                                       "sample_file", "print_file", "map_file", "warp_job"))
 print(done, n = Inf)
 
 # sample table ---------------------------------------------------------------

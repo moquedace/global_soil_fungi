@@ -40,8 +40,8 @@ metric_info <- tibble::tribble(
   "nse_test",   "agreement", "NSE",      0,        23,
   "mae_ratio",  "error",     "MAE",      1,        21,
   "rmse_ratio", "error",     "RMSE",     1,        23,
-  "cov50_test", "coverage",  "50 %",     0.5,      21,
-  "cov90_test", "coverage",  "90 %",     0.9,      22
+  "cov50_test", "coverage",  "50%",      0.5,      21,
+  "cov90_test", "coverage",  "90%",      0.9,      22
 )
 
 # data -----------------------------------------------------------------------
@@ -129,7 +129,7 @@ perf_panel <- function(pan) {
   if (pan == "coverage") {
     bound <- ceiling(max(abs(c(d$x_q05, d$x_q95)))) + 1
     p <- p + ggplot2::scale_x_continuous(limits = c(-bound, bound), breaks = pretty(c(-bound, bound), n = 4),
-                                         expand = c(0, 0))
+                                         labels = axis_num, expand = c(0, 0))
   }
   if (pan != "agreement") p <- p + ggplot2::theme(axis.text.y = ggplot2::element_blank())
   p

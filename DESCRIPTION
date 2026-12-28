@@ -1,19 +1,22 @@
 Type: Project
 Package: globalsoilfungi
 Title: Global Maps of Soil Fungal Diversity, Ectomycorrhizal Structure and Taxonomic Resolution at 250 m
-Version: 1.0.0
+Version: 1.1.0
 Description: R workflow supporting the global 250 m maps of six soil fungal
     community dimensions: covariate stack, response variables from GloSED,
     quantile random forest with spatial block validation, prediction with
-    uncertainty, figures, tables and distribution copies.
+    uncertainty, test with host plants, maps at equal sequencing depth, area of
+    applicability, figures, tables and distribution copies.
 License: MIT + file LICENSE
 Depends: R (>= 4.5.0)
 Imports:
     arrow,
     caret (>= 7.0-1),
+    CAST (>= 1.1.2),
     DescTools,
     doParallel,
     dplyr,
+    FNN,
     foreach,
     future,
     future.apply,

@@ -1,7 +1,10 @@
 rm(list = ls()); gc()
 
 # Figures 4 (predicted median), 5 (predicted sd) and 7 (bivariate map of
-# EcM-Lin x Div-q1), on the Equal Earth grid of the product.
+# EcM-Lin x Div-q1), on the Equal Earth grid of the product. Figures 4 and 5
+# of the article are those of 19_figures4_5_S2_S3_maps.R, which marks the
+# area of applicability and shows the width of the 90 % interval instead of
+# the sd; it reads the class breaks written here. Figure 7 is made here.
 #
 # Maps: the print maps of 05_prepare_map_sample.R (each pixel the mean of
 # the 250 m cells under it), drawn as a nativeRaster (no interpolation).
